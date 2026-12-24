@@ -133,15 +133,27 @@ function afficher(id) {
 }
 
 // Tous les mots reconnus dans une phrase, dans l'ordre où ils sont dits
-const reconnaitre = phrase => normaliser(phrase).split(/\s+/).filter(m => IDS.includes(m));
+const reconnaitre = phrase => normaliser(phrase).split(/\s+/)
+  .map(m => IDS.includes(m) ? m : m.replace(/[sx]$/, ''))
+  .filter(m => IDS.includes(m));
 
 let modele, contexte, flux, gain, noeud, moteur;
 let precedent = ''; // mots déjà traités dans la phrase en cours
+let enAttente = '';
 
-function traiter(texte) {
+let attente; // affichage en attente de confirmation
+
+// Résultat définitif : affiché tout de suite. Résultat provisoire : seulement
+// s'il reste inchangé 300 ms, car le moteur peut encore corriger le mot.
+function traiter(texte, definitif) {
   const trouves = reconnaitre(texte);
   const cle = trouves.join(' ');
-  if (cle && cle !== precedent) { precedent = cle; afficher(trouves.at(-1)); }
+  if (!definitif && cle === enAttente) return;
+  clearTimeout(attente);
+  enAttente = cle;
+  if (!cle || cle === precedent) return;
+  const montrer = () => { precedent = cle; afficher(trouves.at(-1)); };
+  if (definitif) montrer(); else attente = setTimeout(montrer, 300);
 }
 
 const bouton = (texte, actif = false) => {
@@ -157,9 +169,10 @@ $('gain').oninput = () => {
 
 // source -> gain -> moteur Vosk
 function brancher(source) {
-  moteur = new modele.KaldiRecognizer(contexte.sampleRate, JSON.stringify([...MOTS, '[unk]']));
-  moteur.on('partialresult', m => traiter(m.result.partial));
-  moteur.on('result', m => { traiter(m.result.text); precedent = ''; });
+  // vocabulaire français complet : avec une liste fermée, « salopard » devenait « sapin »
+  moteur = new modele.KaldiRecognizer(contexte.sampleRate);
+  moteur.on('partialresult', m => traiter(m.result.partial, false));
+  moteur.on('result', m => { traiter(m.result.text, true); precedent = enAttente = ''; });
   gain = contexte.createGain();
   gain.gain.value = +$('gain').value;
   noeud = contexte.createScriptProcessor(2048, 1, 1); // blocs d'environ 45 ms
@@ -180,7 +193,8 @@ function arreter(message = "🎤 Démarrer l'écoute") {
   flux?.getTracks().forEach(t => t.stop());
   contexte?.close();
   contexte = flux = gain = noeud = moteur = null;
-  precedent = '';
+  clearTimeout(attente);
+  precedent = enAttente = '';
   bouton(message);
 }
 
