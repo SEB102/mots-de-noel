@@ -278,6 +278,68 @@
 </svg>
 </template>
 
+<template id="img-renne">
+<svg viewBox="0 0 400 400" role="img" aria-label="Un renne">
+  <rect width="400" height="400" fill="#1d3b73"/>
+  <path d="M0 340q200-40 400 0v60H0z" fill="#eef4ff"/>
+  <path d="M165 130Q110 100 105 35M128 90L75 75M140 108L145 55M235 130q55-30 60-95M272 90l53-15M260 108l-5-53" fill="none" stroke="#d9b36c" stroke-width="14" stroke-linecap="round"/>
+  <ellipse cx="115" cy="160" rx="42" ry="20" transform="rotate(25 115 160)" fill="#8b5a2b"/><ellipse cx="285" cy="160" rx="42" ry="20" transform="rotate(-25 285 160)" fill="#8b5a2b"/>
+  <ellipse cx="200" cy="230" rx="85" ry="115" fill="#8b5a2b"/>
+  <ellipse cx="200" cy="300" rx="60" ry="48" fill="#e2c29a"/>
+  <circle cx="200" cy="287" r="24" fill="#e53935"/>
+  <g fill="#222"><circle cx="165" cy="205" r="11"/><circle cx="235" cy="205" r="11"/></g>
+</svg>
+</template>
+
+<template id="img-chausson">
+<svg viewBox="0 0 400 400" role="img" aria-label="Des chaussons">
+  <rect width="400" height="400" fill="#2f5d50"/>
+  <g transform="translate(60 90)"><path d="M0 70Q0 0 75 0q35 0 55 30 80 5 85 45 0 25-30 25H25Q0 100 0 70z" fill="#c62828"/>
+    <ellipse cx="68" cy="28" rx="48" ry="22" fill="#fff"/><ellipse cx="68" cy="28" rx="28" ry="11" fill="#7a1f2b"/><circle cx="160" cy="55" r="22" fill="#fff"/></g>
+  <g transform="translate(125 230)"><path d="M0 70Q0 0 75 0q35 0 55 30 80 5 85 45 0 25-30 25H25Q0 100 0 70z" fill="#c62828"/>
+    <ellipse cx="68" cy="28" rx="48" ry="22" fill="#fff"/><ellipse cx="68" cy="28" rx="28" ry="11" fill="#7a1f2b"/><circle cx="160" cy="55" r="22" fill="#fff"/></g>
+</svg>
+</template>
+
+<template id="img-soulier">
+<svg viewBox="0 0 400 400" role="img" aria-label="Des souliers au pied du sapin">
+  <rect width="400" height="400" fill="#e7d3b5"/>
+  <rect y="300" width="400" height="100" fill="#8a5a2e"/>
+  <path d="M290 40l75 110h-35l55 90H195l55-90h-35z" fill="#1f7a3a"/><rect x="275" y="240" width="30" height="60" fill="#6d4321"/>
+  <path d="M40 180h75q10 55 75 65 45 8 45 45v20H40z" fill="#2b1b12"/>
+  <path d="M40 310h195v18H145v-8h-55v8H40z" fill="#111"/>
+  <ellipse cx="77" cy="182" rx="37" ry="9" fill="#5a3a28"/>
+  <path d="M112 215l30-12M122 232l32-14" stroke="#ffd76a" stroke-width="6" stroke-linecap="round"/>
+</svg>
+</template>
+
+<template id="img-chaussette">
+<svg viewBox="0 0 400 400" role="img" aria-label="Des chaussettes de Noël">
+  <rect width="400" height="400" fill="#5a3a28"/>
+  <rect y="30" width="400" height="22" fill="#3b2417"/>
+  <g transform="translate(75 0)"><path d="M0 40v30" stroke="#ffd76a" stroke-width="4"/><path d="M-10 90h90v150q0 40-35 65l-45 30q-45 20-60-15t25-55l25-25z" fill="#c62828"/>
+    <rect x="-18" y="70" width="106" height="45" rx="10" fill="#fff"/></g>
+  <g transform="translate(260 0)"><path d="M0 40v30" stroke="#ffd76a" stroke-width="4"/><path d="M-10 90h90v150q0 40-35 65l-45 30q-45 20-60-15t25-55l25-25z" fill="#2e7d32"/>
+    <rect x="-18" y="70" width="106" height="45" rx="10" fill="#fff"/></g>
+</svg>
+</template>
+
+<template id="img-santon">
+<svg viewBox="0 0 400 400" role="img" aria-label="Un santon de Provence">
+  <rect width="400" height="400" fill="#e9c98a"/>
+  <ellipse cx="200" cy="360" rx="120" ry="24" fill="#7a5a2b"/>
+  <path d="M135 355l25-170h80l25 170z" fill="#2a66c8"/>
+  <path d="M168 230h64l15 125h-94z" fill="#fff6d8"/>
+  <path d="M160 190l40 55 40-55q-40-20-80 0z" fill="#c62828"/>
+  <circle cx="200" cy="140" r="45" fill="#f1c7a0"/>
+  <ellipse cx="200" cy="108" rx="85" ry="18" fill="#3b2417"/><path d="M160 108q0-55 40-55t40 55z" fill="#3b2417"/>
+  <g fill="#222"><circle cx="184" cy="140" r="5"/><circle cx="216" cy="140" r="5"/></g>
+  <path d="M185 162q15 12 30 0" fill="none" stroke="#5a3a28" stroke-width="4" stroke-linecap="round"/>
+  <path d="M250 265h70l-10 50h-50z" fill="#a9713a"/><path d="M258 265q27-60 54 0" fill="none" stroke="#a9713a" stroke-width="8"/>
+  <path d="M165 215q10 60 95 60" fill="none" stroke="#f1c7a0" stroke-width="16" stroke-linecap="round"/>
+</svg>
+</template>
+
 <script src="vendor/vosk.js"></script>
 <script>
 // image -> formes entendues (sans accents, sans pluriel). Les expressions passent
@@ -288,7 +350,8 @@ const MOTS = {
   guirlande: 'guirlandes?', buche: 'buches?', cadeau: 'cadeaux?',
   boule: 'boules?|deboules?', etoile: 'etoiles?', marie: 'marie|mari', jesus: 'jesus', joseph: 'joseph',
   ane: 'anes?|anne', boeuf: 'boeufs?|leboeuf', mouton: 'moutons?',
-  traineau: 'traineaux?', cheminee: 'cheminees?', ange: 'anges?', gui: 'gui de noel|gout de noel|gui|guy|du oui',
+  traineau: 'traineaux?', cheminee: 'cheminees?', ange: 'anges?', renne: 'rennes?|renes?|reines?', chausson: 'chaussons?',
+  soulier: 'souliers?', chaussette: 'chaussettes?', santon: 'santons?|sentons?', gui: 'gui de noel|gout de noel|gui|guy|du oui',
 };
 const MOTIF = new RegExp('(?<![a-z])(?:' +
   Object.entries(MOTS).map(([id, formes]) => `(?<${id}>${formes})`).join('|') + ')(?![a-z])', 'g');
