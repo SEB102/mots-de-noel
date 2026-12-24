@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les mots de Noël</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; font-family: system-ui, sans-serif; background: #0d1b3d; color: #fff; }
+  #scene { width: min(92vw, 70vh); aspect-ratio: 1; border-radius: 20px; overflow: hidden; }
+  #scene svg { width: 100%; height: 100%; animation: apparait .5s ease-out; }
+  @keyframes apparait { from { opacity: 0; transform: scale(.85); } }
+  button { font: inherit; font-size: 1.1rem; cursor: pointer; padding: 12px 28px; border: 0; border-radius: 99px; background: #c62828; color: #fff; }
+  button.actif { background: #2e7d32; }
+  button:disabled { opacity: .5; cursor: default; }
+  label { display: flex; align-items: center; gap: 10px; }
+  output { min-width: 3.5em; }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<button id="micro">🎤 Démarrer l'écoute</button>
+<label>Gain <input id="gain" type="range" min="0.5" max="10" step="0.1" value="1"> <output id="valeur">×1.0</output></label>
+
+<!-- Noël : cadeaux et boules -->
+<template id="img-noel">
+<svg viewBox="0 0 400 400" role="img" aria-label="Cadeaux de Noël">
+  <rect width="400" height="400" fill="#8e1b1b"/>
+  <g stroke="#ffd76a" stroke-width="3"><path d="M90 0v70M200 0v45M310 0v85"/></g>
+  <circle cx="90" cy="100" r="32" fill="#2e7d32"/><circle cx="200" cy="80" r="36" fill="#ffd76a"/><circle cx="310" cy="115" r="32" fill="#1565c0"/>
+  <g fill="#fff" opacity=".6"><circle cx="80" cy="90" r="7"/><circle cx="188" cy="68" r="8"/><circle cx="300" cy="105" r="7"/></g>
+  <rect x="50" y="240" width="140" height="120" fill="#2e7d32"/><rect x="108" y="240" width="24" height="120" fill="#ffd76a"/>
+  <rect x="210" y="200" width="140" height="160" fill="#1565c0"/><rect x="268" y="200" width="24" height="160" fill="#fff"/>
+  <g fill="none" stroke-width="12"><path stroke="#ffd76a" d="M120 238c-50-50-60 5 0 0 60 5 50-50 0 0"/><path stroke="#fff" d="M280 198c-50-50-60 5 0 0 60 5 50-50 0 0"/></g>
+  <text x="200" y="392" fill="#fff" font-size="30" font-family="Georgia" text-anchor="middle">Joyeux Noël</text>
+</svg>
+</template>
+
+<template id="img-sapin">
+<svg viewBox="0 0 400 400" role="img" aria-label="Sapin décoré">
+  <rect width="400" height="400" fill="#16306b"/>
+  <path d="M0 340q200-40 400 0v60H0z" fill="#eef4ff"/>
+  <rect x="180" y="300" width="40" height="50" fill="#6d4321"/>
+  <g fill="#1f7a3a"><path d="M200 170L330 310H70z"/><path d="M200 110L305 240H95z"/><path d="M200 55L280 170H120z"/></g>
+  <path d="M200 25l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#ffd76a"/>
+  <g fill="#e53935"><circle cx="175" cy="140" r="10"/><circle cx="240" cy="220" r="10"/><circle cx="130" cy="290" r="10"/><circle cx="255" cy="285" r="10"/></g>
+  <g fill="#ffd76a"><circle cx="225" cy="150" r="9"/><circle cx="160" cy="215" r="9"/><circle cx="195" cy="270" r="9"/></g>
+</svg>
+</template>
+
+<template id="img-creche">
+<svg viewBox="0 0 400 400" role="img" aria-label="Crèche de Noël">
+  <rect width="400" height="400" fill="#101a44"/>
+  <path d="M200 20l8 26 27 8-27 8-8 26-8-26-27-8 27-8z" fill="#ffd76a"/>
+  <rect y="330" width="400" height="70" fill="#7a5a2b"/>
+  <path d="M40 180L200 95l160 85" fill="none" stroke="#a9713a" stroke-width="22" stroke-linecap="round"/>
+  <path d="M70 180v160M330 180v160" stroke="#8a5a2e" stroke-width="16"/>
+  <!-- Marie, Joseph -->
+  <path d="M95 340q10-110 45-110t45 110z" fill="#2a66c8"/><circle cx="140" cy="215" r="24" fill="#f1c7a0"/>
+  <path d="M215 340q10-125 45-125t45 125z" fill="#7b4b2a"/><circle cx="260" cy="198" r="24" fill="#e8b88f"/>
+  <path d="M292 190v150" stroke="#d9b36c" stroke-width="7" stroke-linecap="round"/>
+  <!-- mangeoire -->
+  <path d="M155 305h90l-14 35h-62z" fill="#a9713a"/>
+  <ellipse cx="200" cy="303" rx="52" ry="12" fill="#f2cf5b"/>
+  <ellipse cx="205" cy="293" rx="30" ry="12" fill="#fff"/>
+  <circle cx="178" cy="287" r="16" fill="none" stroke="#ffd76a" stroke-width="3"/><circle cx="178" cy="289" r="12" fill="#f4cda8"/>
+</svg>
+</template>
+
+<template id="img-minuit">
+<svg viewBox="0 0 400 400" role="img" aria-label="Horloge à minuit">
+  <rect width="400" height="400" fill="#060b22"/>
+  <g fill="#fff"><circle cx="40" cy="50" r="3"/><circle cx="110" cy="25" r="2"/><circle cx="370" cy="160" r="3"/><circle cx="30" cy="220" r="2"/><circle cx="355" cy="340" r="2"/><circle cx="60" cy="355" r="3"/></g>
+  <path d="M345 30a42 42 0 1 0 30 68 34 34 0 0 1-30-68z" fill="#ffe9a8"/>
+  <circle cx="200" cy="215" r="145" fill="#fdf6e3" stroke="#c9a14a" stroke-width="16"/>
+  <g font-family="Georgia" font-size="30" text-anchor="middle" fill="#222"><text x="200" y="112">XII</text><text x="310" y="226">III</text><text x="200" y="338">VI</text><text x="90" y="226">IX</text></g>
+  <path d="M200 215v-75" stroke="#222" stroke-width="12" stroke-linecap="round"/>
+  <path d="M200 215v-108" stroke="#c62828" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="200" cy="215" r="10" fill="#222"/>
+</svg>
+</template>
+
+<template id="img-guirlande">
+<svg viewBox="0 0 400 400" role="img" aria-label="Guirlande lumineuse">
+  <rect width="400" height="400" fill="#10233f"/>
+  <g fill="none" stroke="#2e7d32" stroke-width="7"><path d="M0 60q100 90 200 0t200 0"/><path d="M0 170q100 90 200 0t200 0"/><path d="M0 280q100 90 200 0t200 0"/></g>
+  <g id="ampoules">
+    <g transform="translate(50 94)"><path fill="#777" d="M-6 0h12v10h-12z"/><ellipse cy="26" rx="13" ry="18" fill="#e53935"/></g>
+    <g transform="translate(100 105)"><path fill="#777" d="M-6 0h12v10h-12z"/><ellipse cy="26" rx="13" ry="18" fill="#ffd76a"/></g>
+    <g transform="translate(150 94)"><path fill="#777" d="M-6 0h12v10h-12z"/><ellipse cy="26" rx="13" ry="18" fill="#42a5f5"/></g>
+    <g transform="translate(250 26)"><path fill="#777" d="M-6 0h12v10h-12z"/><ellipse cy="26" rx="13" ry="18" fill="#66bb6a"/></g>
+    <g transform="translate(300 15)"><path fill="#777" d="M-6 0h12v10h-12z"/><ellipse cy="26" rx="13" ry="18" fill="#e53935"/></g>
+    <g transform="translate(350 26)"><path fill="#777" d="M-6 0h12v10h-12z"/><ellipse cy="26" rx="13" ry="18" fill="#ffd76a"/></g>
+  </g>
+  <use href="#ampoules" y="110"/><use href="#ampoules" y="220"/>
+</svg>
+</template>
+
+<template id="img-buche">
+<svg viewBox="0 0 400 400" role="img" aria-label="Bûche de Noël">
+  <rect width="400" height="400" fill="#7a1f2b"/>
+  <ellipse cx="200" cy="310" rx="180" ry="38" fill="#e8e8ee"/>
+  <path d="M90 170h220a35 65 0 0 1 0 130H90z" fill="#5d3317"/>
+  <g stroke="#8a5328" stroke-width="7" stroke-linecap="round" fill="none"><path d="M120 200h110M160 232h150M115 265h90M240 270h70"/></g>
+  <ellipse cx="90" cy="235" rx="40" ry="65" fill="#f3d9a4" stroke="#5d3317" stroke-width="10"/>
+  <path d="M90 235a8 12 0 0 1 10 12 18 28 0 0 1-30-14 26 42 0 0 1 46-20" fill="none" stroke="#5d3317" stroke-width="7" stroke-linecap="round"/>
+  <path d="M115 172q30-22 60-6t60-4 75 10q-15 30-35 8-10 32-30 6-25 28-45 2-25 22-40 0-30 14-45-16z" fill="#fff"/>
+  <g fill="#2e7d32"><path d="M225 160q-45-45-65-10 30 35 65 10z"/><path d="M235 160q45-45 65-10-30 35-65 10z"/></g>
+  <g fill="#e53935"><circle cx="222" cy="152" r="13"/><circle cx="244" cy="160" r="12"/><circle cx="232" cy="136" r="11"/></g>
+</svg>
+</template>
+
+<template id="img-cadeau">
+<svg viewBox="0 0 400 400" role="img" aria-label="Cadeau">
+  <rect width="400" height="400" fill="#14452f"/>
+  <ellipse cx="200" cy="350" rx="150" ry="20" fill="#000" opacity=".25"/>
+  <rect x="80" y="180" width="240" height="170" fill="#d32f2f"/>
+  <rect x="65" y="135" width="270" height="55" rx="6" fill="#e53935"/>
+  <rect x="178" y="135" width="44" height="215" fill="#ffd76a"/>
+  <path d="M200 132C130 40 70 90 125 128q30 18 75 4zM200 132c70-92 130-42 75-4q-30 18-75 4z" fill="none" stroke="#ffd76a" stroke-width="20" stroke-linejoin="round"/>
+  <circle cx="200" cy="132" r="18" fill="#f2b731"/>
+</svg>
+</template>
+
+<script src="vendor/vosk.js"></script>
+<script>
+const MOTS = ['noël', 'sapin', 'crèche', 'minuit', 'guirlande', 'bûche', 'cadeau'];
+const $ = id => document.getElementById(id);
+const normaliser = t => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const IDS = MOTS.map(normaliser);
+
+function afficher(id) {
+  $('scene').replaceChildren($('img-' + id).content.cloneNode(true));
+}
+
+// Tous les mots reconnus dans une phrase, dans l'ordre où ils sont dits
+const reconnaitre = phrase => normaliser(phrase).split(/\s+/).filter(m => IDS.includes(m));
+
+let modele, contexte, flux, gain, noeud, moteur;
+let precedent = ''; // mots déjà traités dans la phrase en cours
+
+function traiter(texte) {
+  const trouves = reconnaitre(texte);
+  const cle = trouves.join(' ');
+  if (cle && cle !== precedent) { precedent = cle; afficher(trouves.at(-1)); }
+}
+
+const bouton = (texte, actif = false) => {
+  $('micro').textContent = texte;
+  $('micro').classList.toggle('actif', actif);
+  $('micro').style.background = '';
+};
+
+$('gain').oninput = () => {
+  $('valeur').textContent = '×' + (+$('gain').value).toFixed(1);
+  if (gain) gain.gain.value = +$('gain').value;
+};
+
+// source -> gain -> moteur Vosk
+function brancher(source) {
+  moteur = new modele.KaldiRecognizer(contexte.sampleRate, JSON.stringify([...MOTS, '[unk]']));
+  moteur.on('partialresult', m => traiter(m.result.partial));
+  moteur.on('result', m => { traiter(m.result.text); precedent = ''; });
+  gain = contexte.createGain();
+  gain.gain.value = +$('gain').value;
+  noeud = contexte.createScriptProcessor(2048, 1, 1); // blocs d'environ 45 ms
+  noeud.onaudioprocess = e => {
+    // niveau après gain, affiché dans le bouton
+    const crete = e.inputBuffer.getChannelData(0).reduce((max, v) => Math.max(max, Math.abs(v)), 0);
+    const niveau = Math.min(100, Math.round(Math.sqrt(crete) * 100));
+    $('micro').style.background = `linear-gradient(90deg, #43a047 ${niveau}%, #1b5e20 ${niveau}%)`;
+    moteur.acceptWaveform(e.inputBuffer);
+  };
+  source.connect(gain).connect(noeud);
+  noeud.connect(contexte.destination); // sortie muette, nécessaire au traitement
+}
+
+function arreter(message = "🎤 Démarrer l'écoute") {
+  if (noeud) { noeud.onaudioprocess = null; noeud.disconnect(); }
+  moteur?.remove();
+  flux?.getTracks().forEach(t => t.stop());
+  contexte?.close();
+  contexte = flux = gain = noeud = moteur = null;
+  precedent = '';
+  bouton(message);
+}
+
+$('micro').onclick = async () => {
+  if (flux) return arreter();
+  $('micro').disabled = true;
+  try {
+    flux = await navigator.mediaDevices.getUserMedia({ audio: { autoGainControl: false, noiseSuppression: true, echoCancellation: true } });
+    contexte = new AudioContext();
+    await contexte.resume();
+    brancher(contexte.createMediaStreamSource(flux));
+    bouton("⏹ Arrêter l'écoute", true);
+  } catch (e) {
+    arreter(e.name === 'NotAllowedError' ? 'Micro refusé' : 'Micro indisponible, réessayez');
+  }
+  $('micro').disabled = false;
+};
+
+(async () => {
+  $('micro').disabled = true;
+  bouton('Chargement…');
+  try {
+    modele = await Vosk.createModel(new URL('vendor/model.tar.gz', location.href).href);
+    bouton("🎤 Démarrer l'écoute");
+    $('micro').disabled = false;
+  } catch {
+    bouton(location.protocol === 'file:' ? 'Ouvrez avec Lancer.command' : 'Modèle introuvable');
+  }
+})();
+</script>
+</body>
+</html>
